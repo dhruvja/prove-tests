@@ -1,0 +1,18 @@
+{
+  "name": "cart-fixture-ts",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "@vitest/coverage-v8": "5.1.1",
+    "knip": "6.47.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.1"
+  }
+}
