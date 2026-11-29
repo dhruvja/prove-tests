@@ -10,4 +10,9 @@ describe('cartTotal', () => {
   it('rejects a negative tax rate', () => {
     expect(() => cartTotal([], -0.1)).toThrow(RangeError);
   });
+
+  it('rounds tax to the nearest cent', () => {
+    // 999 x 7.5% = 74.925, rounds to 75
+    expect(cartTotal([{ priceCents: 999, quantity: 1 }], 0.075)).toBe(1074);
+  });
 });

@@ -7,8 +7,13 @@ let package = Package(
     products: [
         .library(name: "Cart", targets: ["Cart"]),
     ],
+    dependencies: [
+        .package(path: "Packages/Currency"),
+    ],
     targets: [
-        .target(name: "Cart"),
+        .target(name: "Cart", dependencies: [
+            .product(name: "Currency", package: "Currency"),
+        ]),
         .testTarget(name: "CartTests", dependencies: ["Cart"]),
     ]
 )

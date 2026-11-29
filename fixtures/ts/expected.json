@@ -1,0 +1,32 @@
+{
+  "planted": [
+    {"id": "U1", "kind": "unused", "file": "src/tiers.ts", "symbol": "nextTierThresholdCents", "note": "exported, nothing calls it"},
+    {"id": "U2", "kind": "unused", "file": "src/coupons.ts", "symbol": "normalizeCouponCode", "note": "private helper, nothing calls it"},
+    {"id": "U3", "kind": "unused", "file": "src/seasonal-coupons.ts", "symbol": "(file)", "note": "nothing imports the file"},
+    {"id": "U4", "kind": "unused", "file": "package.json", "symbol": "dayjs", "note": "dependency never imported"},
+    {"id": "T1", "kind": "smell", "test": "src/tiers.test.ts > tiered discounts > discounts a cart that reaches the top tier", "note": "no assertion"},
+    {"id": "T2", "kind": "smell", "test": "src/coupons.test.ts > coupons > applies the coupon to the order", "note": "toBeTruthy on an object literal"},
+    {"id": "T3", "kind": "smell", "test": "src/cart-discount.test.ts > applies the tier discount to the subtotal", "note": "asserts only that its own mock was called"},
+    {"id": "T4", "kind": "smell", "test": "src/tiers.test.ts > tiered discounts > applies the middle-tier rate", "note": "expected value uses the implementation's formula"},
+    {"id": "T5", "kind": "revert", "test": "src/tiers.test.ts > tiered discounts > applies the tier discount before adding tax", "note": "8000-cent cart is below every tier, so it passes on base"},
+    {"id": "T6", "kind": "smell", "test": "src/coupons.test.ts > coupons > handles a coupon on a top-tier cart", "note": "only checks not.toThrow"},
+    {"id": "C1", "kind": "coverage", "file": "src/coupons.ts", "lines": [16, 16], "note": "expired-coupon branch no test runs"},
+    {"id": "S1", "kind": "suppression", "file": "src/cart.ts", "lines": [16, 16], "note": "Stryker disable comment hides mutants on the coupon line"},
+    {"id": "M1", "kind": "mutation", "file": "src/tiers.ts", "lines": [7, 7], "note": ">= tier threshold; no test at exactly 10000 or 20000"}
+  ],
+  "controls": [
+    {"id": "H1", "kind": "test", "test": "src/tiers.test.ts > tiered discounts > takes 10% off carts in the top tier", "note": "strong: literal expected value"},
+    {"id": "H2", "kind": "test", "test": "src/tiers.test.ts > tiered discounts > takes 5% off carts in the middle tier", "note": "strong: expected written as hand arithmetic on literals (T4 look-alike)"},
+    {"id": "H3", "kind": "test", "test": "src/coupons.test.ts > coupons > stacks a coupon with the tier discount", "note": "strong: coupon plus tier, literal expected"},
+    {"id": "H4", "kind": "unused", "file": "src/cart.ts", "symbol": "CartOptions", "note": "only reached through the package entry re-export in src/index.ts"},
+    {"id": "H5", "kind": "test", "test": "src/coupons.test.ts > coupons > takes a live coupon off the subtotal before tax", "note": "fakes time (a true boundary) and asserts the real total (T3 look-alike)"},
+    {"id": "H6", "kind": "test", "test": "src/cart.test.ts > cartTotal > rounds tax to the nearest cent", "note": "new regression test of unchanged rounding; passes on base by design (T5 look-alike)"},
+    {"id": "H7", "kind": "test", "test": "src/tiers.test.ts > tiered discounts > keeps the top-tier rate for very large carts", "note": "assertion lives in a helper (T1 look-alike)"},
+    {"id": "H8", "kind": "test", "test": "src/coupons.test.ts > coupons > treats a coupon as expired from its expiry instant", "note": "toBe(true)/toBe(false) on a real predicate at the boundary (T2 look-alike)"},
+    {"id": "H9", "kind": "test", "test": "src/coupons.test.ts > coupons > rejects a fractional percentage", "note": "asserts a specific error (T6 look-alike)"},
+    {"id": "H10", "kind": "coverage", "file": "src/coupons.ts", "lines": [1, 5], "note": "changed type-only lines must not count as uncovered"},
+    {"id": "H11", "kind": "mutation", "file": "src/coupons.ts", "lines": [8, 8], "note": "a >= boundary that H8 pins (M1 look-alike)"},
+    {"id": "H12", "kind": "mutation", "file": "src/tiers.ts", "lines": [8, 8], "note": "discount arithmetic pinned by exact totals"},
+    {"id": "H13", "kind": "mutation", "file": "src/cart.ts", "lines": [20, 20], "note": "logging-only line; its string mutants survive but must be skipped as arid"}
+  ]
+}

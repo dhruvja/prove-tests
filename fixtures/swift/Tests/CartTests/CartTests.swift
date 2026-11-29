@@ -11,4 +11,9 @@ import Testing
     @Test func rejectsANegativeTaxRate() {
         #expect(throws: CartError.negativeTaxRate) { try cartTotal([], taxRate: -0.1) }
     }
+
+    @Test func roundsTaxToTheNearestCent() throws {
+        // 999 x 7.5% = 74.925, rounds to 75
+        #expect(try cartTotal([LineItem(priceCents: 999, quantity: 1)], taxRate: 0.075) == 1074)
+    }
 }

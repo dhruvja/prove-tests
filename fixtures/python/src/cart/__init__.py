@@ -1,3 +1,4 @@
-from .cart import LineItem, cart_total
+from .cart import CartOptions, LineItem, cart_total
+from .coupons import Coupon, is_coupon_expired
 
-__all__ = ["LineItem", "cart_total"]
+__all__ = ["CartOptions", "Coupon", "LineItem", "cart_total", "is_coupon_expired"]

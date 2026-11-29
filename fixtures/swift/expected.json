@@ -1,0 +1,32 @@
+{
+  "planted": [
+    {"id": "U1", "kind": "unused", "file": "Sources/Cart/Tiers.swift", "symbol": "nextTierThresholdCents(after:)", "note": "public, nothing calls it"},
+    {"id": "U2", "kind": "unused", "file": "Sources/Cart/Coupons.swift", "symbol": "normalizeCouponCode(_:)", "note": "private helper, nothing calls it"},
+    {"id": "U3", "kind": "unused", "file": "Sources/Cart/SeasonalCoupons.swift", "symbol": "(file)", "note": "nothing uses any declaration in the file (Swift has no file imports)"},
+    {"id": "U4", "kind": "unused", "file": "Package.swift", "symbol": "Currency", "note": "local path package dependency (works offline), declared on the Cart target and never imported"},
+    {"id": "T1", "kind": "smell", "test": "Tests/CartTests/TierTests.swift > TierTests > discountsACartThatReachesTheTopTier", "note": "no assertion"},
+    {"id": "T2", "kind": "smell", "test": "Tests/CartTests/CouponTests.swift > CouponTests > appliesTheCouponToTheOrder", "note": "asserts isEmpty == false on the tuple it built"},
+    {"id": "T3", "kind": "smell", "test": "Tests/CartTests/CartDiscountTests.swift > appliesTheCouponDiscountToTheSubtotal", "note": "asserts only how often its own spy clock was read"},
+    {"id": "T4", "kind": "smell", "test": "Tests/CartTests/TierTests.swift > TierTests > appliesTheMiddleTierRate", "note": "expected value uses the implementation's formula"},
+    {"id": "T5", "kind": "revert", "test": "Tests/CartTests/TierTests.swift > TierTests > appliesTheTierDiscountBeforeAddingTax", "note": "8000-cent cart is below every tier, so it passes on base"},
+    {"id": "T6", "kind": "smell", "test": "Tests/CartTests/CouponTests.swift > CouponTests > handlesACouponOnATopTierCart", "note": "only checks #expect(throws: Never.self)"},
+    {"id": "C1", "kind": "coverage", "file": "Sources/Cart/Coupons.swift", "lines": [29, 29], "note": "expired-coupon branch no test runs"},
+    {"id": "S1", "kind": "suppression", "file": "Sources/Cart/Cart.swift", "lines": [29, 29], "note": "prove-tests: no-mutate comment hides mutants on the discount line"},
+    {"id": "M1", "kind": "mutation", "file": "Sources/Cart/Tiers.swift", "lines": [12, 12], "note": ">= tier threshold; no test at exactly 10000 or 20000"}
+  ],
+  "controls": [
+    {"id": "H1", "kind": "test", "test": "Tests/CartTests/TierTests.swift > TierTests > takesTenPercentOffCartsInTheTopTier", "note": "strong: literal expected value"},
+    {"id": "H2", "kind": "test", "test": "Tests/CartTests/TierTests.swift > TierTests > takesFivePercentOffCartsInTheMiddleTier", "note": "strong: expected written as hand arithmetic on literals (T4 look-alike)"},
+    {"id": "H3", "kind": "test", "test": "Tests/CartTests/CouponTests.swift > CouponTests > stacksACouponWithTheTierDiscount", "note": "strong: coupon plus tier, literal expected"},
+    {"id": "H4", "kind": "unused", "file": "Sources/Cart/Coupons.swift", "symbol": "isCouponExpired(_:at:)", "note": "public API that Periphery marks redundantPublicAccessibility (no other module calls it); it is used, so it must not be reported"},
+    {"id": "H5", "kind": "test", "test": "Tests/CartTests/CouponTests.swift > CouponTests > takesALiveCouponOffTheSubtotalBeforeTax", "note": "fakes time (a true boundary) and asserts the real total (T3 look-alike)"},
+    {"id": "H6", "kind": "test", "test": "Tests/CartTests/CartTests.swift > CartTotalTests > roundsTaxToTheNearestCent", "note": "new regression test of unchanged rounding; passes on base by design (T5 look-alike)"},
+    {"id": "H7", "kind": "test", "test": "Tests/CartTests/TierTests.swift > TierTests > keepsTheTopTierRateForVeryLargeCarts", "note": "assertion lives in a helper (T1 look-alike)"},
+    {"id": "H8", "kind": "test", "test": "Tests/CartTests/CouponTests.swift > CouponTests > treatsACouponAsExpiredFromItsExpiryInstant", "note": "== true / == false on a real predicate at the boundary (T2 look-alike)"},
+    {"id": "H9", "kind": "test", "test": "Tests/CartTests/CouponTests.swift > CouponTests > rejectsAPercentageOverOneHundred", "note": "asserts a specific error (T6 look-alike)"},
+    {"id": "H10", "kind": "coverage", "file": "Sources/Cart/Coupons.swift", "lines": [12, 20], "note": "changed type-only lines (stored properties, enum case) must not count as uncovered"},
+    {"id": "H11", "kind": "mutation", "file": "Sources/Cart/Coupons.swift", "lines": [23, 23], "note": "a >= boundary that H8 pins (M1 look-alike)"},
+    {"id": "H12", "kind": "mutation", "file": "Sources/Cart/Tiers.swift", "lines": [13, 13], "note": "discount arithmetic pinned by exact totals"},
+    {"id": "H13", "kind": "mutation", "file": "Sources/Cart/Cart.swift", "lines": [32, 32], "note": "logging-only print line; its remove-call mutant survives but must be skipped as arid"}
+  ]
+}
